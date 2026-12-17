@@ -1,43 +1,49 @@
-# 抹茶堂（初夏モード）— three.js room
+# 抹茶堂（初夏モード） · A café at golden hour
 
-A from-scratch [three.js](https://threejs.org/) recreation of the cozy Japanese café room from [gogh.gg](https://gogh.gg), reproduced from a handful of screenshots. Walk around the interior in first person; step through the door onto the porch and into the garden at golden hour.
+Step through a timber-framed café, past a counter of matcha sweets, and
+look back from the garden. This [three.js](https://threejs.org/) study
+reconstructs a room from [gogh.gg](https://gogh.gg) using screenshots as
+visual references. The interesting problem was how to make a still view
+feel inhabited when the camera moves.
 
-**Everything is generated in code** — geometry, textures (wood grain, rug, doodles, monstera leaves, flower petals, signage kanji), the sunset sky, the underwater TV animation, swimming aquarium fish, swaying wind chimes, drifting dust motes. No external assets, no build step.
+![The café interior and warm light at the doorway](screenshot.png)
 
-![Screenshot](screenshot.png)
+## Take a short walk
 
-## Run it
+Open [index.html](index.html) locally in a desktop browser with WebGL.
+There is no build step. The page imports three.js 0.170.0 from jsDelivr,
+so allow network access for that dependency. If local module loading is
+restricted, run `python3 -m http.server 8000 --bind 127.0.0.1` here and
+visit [the local scene](http://127.0.0.1:8000/).
 
-It's a single self-contained `index.html`. Just open it in a browser:
-
-```bash
-open index.html          # macOS
-# or double-click the file, or drag it onto a browser window
-```
-
-> three.js is loaded from a CDN, so the first load needs an internet connection.
-
-## Controls
-
-| Key | Action |
+| Control | Action |
 | --- | --- |
-| **Click** | Lock the mouse / start looking around (`Esc` to release) |
-| **W A S D** | Move forward / left / back / right |
-| **E / Q** | Move up / down |
-| **Shift** | Sprint |
-| **Mouse** | Look around |
+| Click, then move the mouse | Look around with pointer lock |
+| Hold the left mouse button and drag | Look around when pointer lock is unavailable |
+| W / A / S / D | Move forward, left, back or right |
+| E / Q | Rise or descend |
+| Shift | Move faster |
+| Esc | Release pointer lock |
 
-Walk toward the glowing doorway (under the 抹茶堂 sign) to head out onto the porch and into the garden. Wall collision keeps you inside the room unless you go through the door.
+Follow the light under the 抹茶堂 sign onto the porch. Turn around and
+compare the view through the doorway with the view through the shoji
+windows. The wall test uses a rectangular opening. Movement is free
+inside the room, so furniture is not a physical obstacle.
 
-## What's in the scene
+## Look inside the implementation
 
-- **Interior:** timber-frame café with shoji windows, lattice screens, a clematis vine canopy with purple flowers along the beams, a red-rug lounge with sofa and retro TVs, a low table with matcha sweets, a long counter with a spinning vinyl player, piano, electric guitar, a bookshelf with an aquarium of swimming fish, a doodle "free space" wall, a birdcage, wind chimes, and pools of warm pendant/lamp light.
-- **Window view:** an open doorway leads to a porch (table, tea set, candle lantern) and a garden with a gradient sunset sky, a tree, a stone lantern, stepping stones, bushes, a fence, and flower beds.
-- **Atmosphere:** a god-ray light shaft from the door, floating dust, three named NPCs (a bunny-eared visitor, a headphoned illustrator, and フェイ in a hat), the 抹茶堂 sign, a live HUD clock, and a spinning "SAME" disc — small nods to the original UI.
+The geometry, wood grain, wall doodles, leaves and lettering are generated
+in the page. Look for `updatables` to trace the moving details, from
+swimming fish and wind chimes to the spinning record. The sun and sky
+set the atmosphere while the HUD clock uses the viewer's local time.
 
-## Debug shortcuts
+For a quick navigation check, hold W and switch away from the tab.
+Returning should leave the camera still until you press a key again.
+When the view is unlocked, dragging should stop on a mouse release or
+when the window loses focus.
 
-Append to the URL hash:
-
-- `#cam=x,y,z,yaw,pitch` — teleport the camera to a fixed pose
-- `&noshadow` — disable shadow mapping
+To compare two lighting settings from the same viewpoint, append
+`#cam=-4.6,1.65,-2.4` to the URL, then add `&noshadow`. The optional fourth
+and fifth camera values set yaw and pitch in radians. A fixed camera
+keeps the framing steady while the animation continues. Add `&probe`
+to display the nearest objects along several camera rays.

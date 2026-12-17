@@ -1103,15 +1103,26 @@ npc({ x: 8.45, z: 1.7, ry: Math.PI, y: 0.12, hair: '#3a4a44', shirt: '#c8c2d8', 
 const keys = new Set();
 addEventListener('keydown', e => { keys.add(e.code); });
 addEventListener('keyup', e => { keys.delete(e.code); });
-addEventListener('blur', () => keys.clear());
 
 const hint = document.getElementById('hint');
 let locked = false, dragging = false, lastX = 0, lastY = 0;
-renderer.domElement.addEventListener('click', () => {
-  if (!locked) renderer.domElement.requestPointerLock?.();
+function releaseInput() {
+  keys.clear();
+  dragging = false;
+}
+addEventListener('blur', releaseInput);
+renderer.domElement.addEventListener('click', async () => {
+  if (locked) return;
+  try {
+    await renderer.domElement.requestPointerLock?.();
+  } catch {
+    // Browsers can decline pointer lock. Dragging still works.
+    releaseInput();
+  }
 });
 document.addEventListener('pointerlockchange', () => {
   locked = document.pointerLockElement === renderer.domElement;
+  if (!locked) releaseInput();
   hint.style.opacity = locked ? '0' : '1';
 });
 addEventListener('mousemove', e => {
@@ -1123,7 +1134,7 @@ addEventListener('mousemove', e => {
   pitch -= dy * 0.0023;
   pitch = Math.max(-1.45, Math.min(1.45, pitch));
 });
-addEventListener('mousedown', e => { if (!locked) { dragging = true; lastX = e.clientX; lastY = e.clientY; } });
+addEventListener('mousedown', e => { if (!locked && e.button === 0) { dragging = true; lastX = e.clientX; lastY = e.clientY; } });
 addEventListener('mouseup', () => dragging = false);
 
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
