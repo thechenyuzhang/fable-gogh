@@ -1,12 +1,14 @@
 # 抹茶堂（初夏モード） · A café at golden hour
 
-Step through a timber-framed café, past a counter of matcha sweets, and
-look back from the garden. This [three.js](https://threejs.org/) study
-reconstructs a room from [gogh.gg](https://gogh.gg) using screenshots as
-visual references. The interesting problem was how to make a still view
-feel inhabited when the camera moves.
+Step into the garden and look back at the café. A screenshot can suggest how the light falls on the counter. Walk through the doorway and the beams, windows and shadows have to line up from the other side too.
 
-![The café interior and warm light at the doorway](screenshot.png)
+![Timber beams, matcha sweets and warm light at the café doorway](screenshot.png)
+
+## From reference to scene
+
+The room in [gogh.gg](https://gogh.gg) provided the visual reference. The [three.js](https://threejs.org/) reconstruction builds geometry, wood grain, wall drawings, lettering and leaves in [one HTML file](index.html). Search for `updatables` to follow the wind chimes, swimming fish and spinning record. The sun sets the mood independently of the viewer’s local clock.
+
+The doorway illustrates a deliberate simplification. A rectangular opening controls passage through the wall. Inside, the camera can move through furniture, so it is easy to inspect a detail from a tight angle.
 
 ## Take a short walk
 
@@ -25,25 +27,23 @@ visit [the local scene](http://127.0.0.1:8000/).
 | Shift | Move faster |
 | Esc | Release pointer lock |
 
-Follow the light under the 抹茶堂 sign onto the porch. Turn around and
-compare the view through the doorway with the view through the shoji
-windows. The wall test uses a rectangular opening. Movement is free
-inside the room, so furniture is not a physical obstacle.
+Follow the light under the 抹茶堂 sign onto the porch. Turn around and compare the view through the doorway with the view through the shoji windows.
 
-## Look inside the implementation
+<details>
+<summary>Compare two lighting passes and test navigation</summary>
 
-The geometry, wood grain, wall doodles, leaves and lettering are generated
-in the page. Look for `updatables` to trace the moving details, from
-swimming fish and wind chimes to the spinning record. The sun and sky
-set the atmosphere while the HUD clock uses the viewer's local time.
+Append one of these fragments to the scene URL and reload between views.
+
+| Camera and light | URL fragment |
+| --- | --- |
+| Fixed viewpoint | `#cam=-4.6,1.65,-2.4` |
+| Same framing, shadows disabled | `#cam=-4.6,1.65,-2.4&noshadow` |
+
+Optional fourth and fifth camera values set yaw and pitch in radians. Add `&probe` to display the nearest objects along several camera rays. The camera stays fixed while animation continues.
 
 For a quick navigation check, hold W and switch away from the tab.
 Returning should leave the camera still until you press a key again.
 When the view is unlocked, dragging should stop on a mouse release or
 when the window loses focus.
 
-To compare two lighting settings from the same viewpoint, append
-`#cam=-4.6,1.65,-2.4` to the URL, then add `&noshadow`. The optional fourth
-and fifth camera values set yaw and pitch in radians. A fixed camera
-keeps the framing steady while the animation continues. Add `&probe`
-to display the nearest objects along several camera rays.
+</details>
